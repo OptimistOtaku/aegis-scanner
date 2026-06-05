@@ -591,7 +591,22 @@ footer span:first-child {
     padding-inline: 0.85rem;
   }
   nav {
-    display: none;
+    display: flex;
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    border-radius: 2.5rem;
+    padding: 0.35rem 0.5rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(216, 167, 63, 0.2);
+    background: rgba(4, 3, 2, 0.85);
+    width: max-content;
+  }
+  nav a {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 1.5rem;
   }
   .hero {
     padding-top: 5.25rem;
@@ -602,8 +617,9 @@ footer span:first-child {
   h2 {
     font-size: clamp(2.1rem, 11vw, 3.3rem);
   }
-  .hero-actions {
+    .hero-actions {
     flex-direction: column;
+    padding-bottom: 4rem; /* Give room for fixed nav */
   }
   .copy-command,
   .ghost-link {
@@ -623,6 +639,46 @@ footer span:first-child {
   }
   .comparison-head {
     display: none;
+  }
+  .comparison-row span.yes,
+  .comparison-row span.no {
+    display: inline-block;
+    position: relative;
+    margin-top: 1.25rem;
+  }
+  .comparison-row span:nth-child(2)::before,
+  .comparison-row span:nth-child(3)::before {
+    position: absolute;
+    top: -1.3rem;
+    left: 0;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .comparison-row span:nth-child(2)::before {
+    content: "GENERIC";
+  }
+  .comparison-row span:nth-child(3)::before {
+    content: "AEGIS";
+    color: var(--gold);
+  }
+  .comparison-row {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "title title" "generic aegis";
+    gap: 0.8rem 1rem;
+    padding-bottom: 1.75rem;
+  }
+  .comparison-row span:first-child {
+    grid-area: title;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .comparison-row span:nth-child(2) {
+    grid-area: generic;
+  }
+  .comparison-row span:nth-child(3) {
+    grid-area: aegis;
   }
   .hero-terminal {
     min-height: 22rem;
